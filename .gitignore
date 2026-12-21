@@ -1,0 +1,17 @@
+.venv/
+venv/
+env/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+
+build/
+
+reports/
+.sentinelqa/
+.env
+*.xml
+!tests/fixtures/*.xml

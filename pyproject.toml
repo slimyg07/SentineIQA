@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelqa"
+version = "0.1.0"
+description = "AI-powered cross-platform regression testing and failure analysis"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0,<3"]
+dev = ["pytest>=7.4", "flask>=3.0", "mcp>=2.0,<3", "pyyaml>=6.0"]
+
+[project.scripts]
+sentinelqa = "sentinelqa.cli:main"
+sentinelqa-mcp = "sentinelqa.mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# The intentionally failing demo suite is NOT listed here, so a plain `pytest`
+# stays green. SentinelQA runs it explicitly.
+testpaths = ["tests", "samples/python_app/tests"]
+pythonpath = ["src", "samples/python_app"]
+addopts = "-ra --strict-markers"
+junit_family = "xunit2"
+junit_logging = "all"

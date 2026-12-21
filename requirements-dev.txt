@@ -1,0 +1,7 @@
+# Same specifiers as pyproject.toml [project.optional-dependencies].dev, for `pip install -r`.
+# Runtime dependencies of the core package: none (standard library only).
+pytest>=7.4
+flask>=3.0          # sample REST API under test
+mcp>=2.0,<3         # MCP server (pulls in pydantic, anyio, ...); pin a tested minor in real use
+pyyaml>=6.0         # workflow policy tests
+-e .
