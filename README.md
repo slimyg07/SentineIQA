@@ -72,13 +72,11 @@ sentinelqa analyze tests/fixtures/pytest_mixed.xml --llm none --json
 
 ### 3. Enable Optional LLM Analysis
 
-Copy `.env.example` to `.env` and add your API key (never commit `.env`):
 
 ```env
 GEMINI_API_KEY=your_key_here
-SENTINELQA_MODEL=gemini-3.6-flash
+SENTINELQA_MODEL=your_selected_model
 ```
-
 Then run with `--llm auto`:
 
 ```bash
@@ -131,26 +129,8 @@ sentinelqa analyze tests/fixtures/pytest_mixed.xml --llm auto --json
 
 ---
 
-## CI/CD Pipeline
 
-The [`.github/workflows/ci.yml`](.github/workflows/ci.yml) workflow runs on every push to `main`, pull request, manual dispatch, and weekly schedule:
 
-| Job | Platform / Runtime | What It Verifies |
-| :--- | :--- | :--- |
-| `workflow-lint` | Ubuntu + `actionlint` | Validates workflow YAML and shell scripts |
-| `cpp` | Ubuntu & Windows | CMake build, CTest JUnit XML export, demo failure classification |
-| `python` | Ubuntu & Windows (py3.10, py3.13) | pytest suite, demo failure analysis, `sample-report.json` export |
-| `docker` | Ubuntu + Docker | Image build, CLI smoke test, containerized full test suite |
-| `deploy-pages` | GitHub Pages | Copies the latest `sample-report.json` into `docs/` and deploys live |
-
-### Repository Secrets (Optional)
-
-To enable LLM analysis inside GitHub Actions:
-1. Go to **Settings → Secrets and variables → Actions**.
-2. Add `GEMINI_API_KEY` as a new repository secret.
-3. Without it, CI still passes cleanly using `rule_fallback`.
-
----
 
 ## Project Structure
 
