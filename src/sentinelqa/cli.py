@@ -49,7 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     a = sub.add_parser("analyze", help="classify failures in a JUnit report and (optionally) ask an LLM")
     a.add_argument("report", type=Path)
     a.add_argument("--language", default=None)
-    a.add_argument("--llm", choices=("auto", "anthropic", "none"), default="auto",
+    a.add_argument("--llm", choices=("auto","gemini", "anthropic", "none"), default="auto",
                    help="auto = use the LLM only if ANTHROPIC_API_KEY is set")
     a.add_argument("--model", default=None)
     a.add_argument("--max-llm-calls", type=_non_negative_int, default=20)

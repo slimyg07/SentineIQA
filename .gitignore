@@ -1,6 +1,7 @@
 .venv/
 venv/
 env/
+.vscode/
 
 __pycache__/
 *.py[cod]
@@ -9,7 +10,7 @@ dist/
 .pytest_cache/
 
 build/
-
+docker-out/
 reports/
 .sentinelqa/
 .env

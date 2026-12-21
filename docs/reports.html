@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentineIQA — Sample Report</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0d1117; color: #e6edf3; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem; text-align: center; }
+    .num { font-size: 1.8rem; font-weight: 700; }
+    .pass { color: #3fb950; } .fail { color: #f85149; } .warn { color: #d29922; }
+    .item { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; background: #21262d; margin-right: 6px; }
+    ul { margin: 0.5rem 0 0 1.2rem; color: #8b949e; }
+    a { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <p><a href="./">← Back to SentineIQA</a></p>
+  <h1>Sample Analysis Report</h1>
+  <div id="summary" class="cards"></div>
+  <h2>Failure Analyses</h2>
+  <div id="analyses"></div>
+
+  <script>
+    fetch('./sample-report.json')
+      .then(r => r.json())
+      .then(data => {
+        const s = data.summary;
+        document.getElementById('summary').innerHTML = `
+          <div class="card"><div class="num">${s.total}</div><div>Total</div></div>
+          <div class="card"><div class="num pass">${s.passed}</div><div>Passed</div></div>
+          <div class="card"><div class="num fail">${s.failed}</div><div>Failed</div></div>
+          <div class="card"><div class="num warn">${s.errors}</div><div>Errors</div></div>
+          <div class="card"><div class="num">${(s.pass_rate * 100).toFixed(1)}%</div><div>Pass Rate</div></div>
+        `;
+        document.getElementById('analyses').innerHTML = data.analyses.map(a => `
+          <div class="item">
+            <div>
+              <span class="badge">${a.failure_category}</span>
+              <span class="badge">${a.analysis_mode}</span>
+              <span class="badge">Rule: ${a.classification.rule_id}</span>
+            </div>
+            <h3>${a.test_id.split('::').pop()}</h3>
+            <p>${a.hypothesis.likely_root_cause}</p>
+            <ul>${a.hypothesis.recommended_actions.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+      });
+  </script>
+</body>
+</html>
