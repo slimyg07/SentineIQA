@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "total": 8,
+    "passed": 1,
+    "failed": 3,
+    "errors": 1,
+    "skipped": 3,
+    "duration_s": 0.014,
+    "pass_rate": 0.125,
+    "succeeded": false
+  },
+  "analyses": [
+    {
+      "test_id": "samples.python_app.demo_failures.test_intentional_failures::test_assertion_failure_wrong_status_code",
+      "signature": "e5d19e6b55bf",
+      "failure_category": "ASSERTION",
+      "category_origin": "rules",
+      "analysis_mode": "rule_only",
+      "model": null,
+      "degraded_reason": null,
+      "duplicate_of": null,
+      "redactions": 0,
+      "classification": {
+        "category": "ASSERTION",
+        "confidence": 0.95,
+        "rule_id": "AST-001",
+        "matched_rule_ids": [
+          "AST-001",
+          "AST-002"
+        ],
+        "evidence": [
+          {
+            "field": "exception_type",
+            "text": "AssertionError"
+          }
+        ]
+      },
+      "observed_facts": [
+        {
+          "source": "exception_type",
+          "text": "AssertionError",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "rule_engine",
+          "text": "Rule AST-001 matched: ASSERTION (confidence 0.95)",
+          "origin": "rule_engine"
+        }
+      ],
+      "hypothesis": {
+        "likely_root_cause": "The code under test produced a result that differs from what the test expects. This may be a regression in the code, or an expectation in the test that is now outdated.",
+        "recommended_actions": [
+          "Compare the expected and actual values in the assertion output.",
+          "Review recent changes to the code under test and to this test.",
+          "Re-run the test to rule out flakiness."
+        ],
+        "confidence": 0.7,
+        "generated_by": "rule_templates",
+        "llm_suggested_category": null,
+        "unverified_evidence": [],
+        "unsupported_specifics": [],
+        "notice": "Template-based hypothesis derived from the rule category. Not verified against the system under test."
+      }
+    },
+    {
+      "test_id": "samples.python_app.demo_failures.test_intentional_failures::test_unhandled_exception_in_helper",
+      "signature": "fec6701fd658",
+      "failure_category": "APPLICATION_EXCEPTION",
+      "category_origin": "rules",
+      "analysis_mode": "rule_only",
+      "model": null,
+      "degraded_reason": null,
+      "duplicate_of": null,
+      "redactions": 0,
+      "classification": {
+        "category": "APPLICATION_EXCEPTION",
+        "confidence": 0.7,
+        "rule_id": "APP-001",
+        "matched_rule_ids": [
+          "APP-001"
+        ],
+        "evidence": [
+          {
+            "field": "exception_type",
+            "text": "ZeroDivisionError"
+          },
+          {
+            "field": "message",
+            "text": "ZeroDivisionError: division by zero"
+          },
+          {
+            "field": "stacktrace",
+            "text": "E       ZeroDivisionError: division by zero"
+          }
+        ]
+      },
+      "observed_facts": [
+        {
+          "source": "exception_type",
+          "text": "ZeroDivisionError",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "message",
+          "text": "ZeroDivisionError: division by zero",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "stacktrace",
+          "text": "E       ZeroDivisionError: division by zero",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "rule_engine",
+          "text": "Rule APP-001 matched: APPLICATION_EXCEPTION (confidence 0.70)",
+          "origin": "rule_engine"
+        }
+      ],
+      "hypothesis": {
+        "likely_root_cause": "The code under test raised an exception that nothing handled. The exception type and stack trace point to where it started.",
+        "recommended_actions": [
+          "Open the deepest application frame in the stack trace.",
+          "Reproduce locally with the same inputs.",
+          "Decide whether the code or the test setup should handle this case."
+        ],
+        "confidence": 0.7,
+        "generated_by": "rule_templates",
+        "llm_suggested_category": null,
+        "unverified_evidence": [],
+        "unsupported_specifics": [],
+        "notice": "Template-based hypothesis derived from the rule category. Not verified against the system under test."
+      }
+    },
+    {
+      "test_id": "samples.python_app.demo_failures.test_intentional_failures::test_setup_error_from_broken_fixture",
+      "signature": "12296de987ac",
+      "failure_category": "ENVIRONMENT",
+      "category_origin": "rules",
+      "analysis_mode": "rule_only",
+      "model": null,
+      "degraded_reason": null,
+      "duplicate_of": null,
+      "redactions": 0,
+      "classification": {
+        "category": "ENVIRONMENT",
+        "confidence": 0.9,
+        "rule_id": "ENV-001",
+        "matched_rule_ids": [
+          "ENV-001",
+          "APP-001"
+        ],
+        "evidence": [
+          {
+            "field": "message",
+            "text": "failed on setup with \"RuntimeError: database unavailable: connection refused to db.internal:5432\""
+          },
+          {
+            "field": "stacktrace",
+            "text": ">       raise RuntimeError(\"database unavailable: connection refused to db.internal:5432\")"
+          }
+        ]
+      },
+      "observed_facts": [
+        {
+          "source": "message",
+          "text": "failed on setup with \"RuntimeError: database unavailable: connection refused to db.internal:5432\"",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "stacktrace",
+          "text": ">       raise RuntimeError(\"database unavailable: connection refused to db.internal:5432\")",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "rule_engine",
+          "text": "Rule ENV-001 matched: ENVIRONMENT (confidence 0.90)",
+          "origin": "rule_engine"
+        }
+      ],
+      "hypothesis": {
+        "likely_root_cause": "The test appears to have failed because of its surroundings (network, backing service, filesystem, permissions or resources) rather than the logic under test.",
+        "recommended_actions": [
+          "Check that required services, hosts and paths are reachable from the test environment.",
+          "Verify permissions, disk space and required environment variables.",
+          "Re-run on a known-good environment to confirm."
+        ],
+        "confidence": 0.7,
+        "generated_by": "rule_templates",
+        "llm_suggested_category": null,
+        "unverified_evidence": [],
+        "unsupported_specifics": [],
+        "notice": "Template-based hypothesis derived from the rule category. Not verified against the system under test."
+      }
+    },
+    {
+      "test_id": "samples.python_app.demo_failures.test_intentional_failures::test_failure_with_captured_output",
+      "signature": "802650856ceb",
+      "failure_category": "ASSERTION",
+      "category_origin": "rules",
+      "analysis_mode": "rule_only",
+      "model": null,
+      "degraded_reason": null,
+      "duplicate_of": null,
+      "redactions": 0,
+      "classification": {
+        "category": "ASSERTION",
+        "confidence": 0.95,
+        "rule_id": "AST-001",
+        "matched_rule_ids": [
+          "AST-001",
+          "AST-002",
+          "TMO-002"
+        ],
+        "evidence": [
+          {
+            "field": "exception_type",
+            "text": "AssertionError"
+          }
+        ]
+      },
+      "observed_facts": [
+        {
+          "source": "exception_type",
+          "text": "AssertionError",
+          "origin": "rule_engine"
+        },
+        {
+          "source": "rule_engine",
+          "text": "Rule AST-001 matched: ASSERTION (confidence 0.95)",
+          "origin": "rule_engine"
+        }
+      ],
+      "hypothesis": {
+        "likely_root_cause": "The code under test produced a result that differs from what the test expects. This may be a regression in the code, or an expectation in the test that is now outdated.",
+        "recommended_actions": [
+          "Compare the expected and actual values in the assertion output.",
+          "Review recent changes to the code under test and to this test.",
+          "Re-run the test to rule out flakiness."
+        ],
+        "confidence": 0.7,
+        "generated_by": "rule_templates",
+        "llm_suggested_category": null,
+        "unverified_evidence": [],
+        "unsupported_specifics": [],
+        "notice": "Template-based hypothesis derived from the rule category. Not verified against the system under test."
+      }
+    }
+  ]
+}
