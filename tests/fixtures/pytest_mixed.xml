@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="3" skipped="3" tests="8" time="0.152" timestamp="2026-12-18T10:00:00.000000+00:00" hostname="ci-runner"><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_baseline_passes" time="0.004" /><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_assertion_failure_wrong_status_code" time="0.006"><failure message="assert 201 == 200&#10; +  where 201 = &lt;WrapperTestResponse 61 bytes [201 CREATED]&gt;.status_code">client = &lt;FlaskClient &lt;Flask 'inventory_api.app'&gt;&gt;
+
+    def test_assertion_failure_wrong_status_code(client):
+        response = client.post("/items", json={"name": "Widget", "price": 1})
+&gt;       assert response.status_code == 200  # intentionally wrong: the API returns 201
+E       assert 201 == 200
+E        +  where 201 = &lt;WrapperTestResponse 61 bytes [201 CREATED]&gt;.status_code
+
+samples/python_app/demo_failures/test_intentional_failures.py:36: AssertionError</failure></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_unhandled_exception_in_helper" time="0.001"><failure message="ZeroDivisionError: division by zero">def test_unhandled_exception_in_helper():
+&gt;       assert _average([]) == 0
+                ^^^^^^^^^^^
+
+samples/python_app/demo_failures/test_intentional_failures.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+values = []
+
+    def _average(values: list[float]) -&gt; float:
+&gt;       return sum(values) / len(values)
+E       ZeroDivisionError: division by zero
+
+samples/python_app/demo_failures/test_intentional_failures.py:31: ZeroDivisionError</failure></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_setup_error_from_broken_fixture" time="0.000"><error message="failed on setup with &quot;RuntimeError: database unavailable: connection refused to db.internal:5432&quot;">@pytest.fixture
+    def broken_database():
+&gt;       raise RuntimeError("database unavailable: connection refused to db.internal:5432")
+E       RuntimeError: database unavailable: connection refused to db.internal:5432
+
+samples/python_app/demo_failures/test_intentional_failures.py:26: RuntimeError</error></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_failure_with_captured_output" time="0.002"><failure message="AssertionError: order 42 was not confirmed&#10;assert False">    def test_failure_with_captured_output():
+        print("checkout started for order 42")
+        print("payment gateway timeout after 30s", file=sys.stderr)
+&gt;       assert False, "order 42 was not confirmed"
+E       AssertionError: order 42 was not confirmed
+E       assert False
+
+samples/python_app/demo_failures/test_intentional_failures.py:48: AssertionError</failure><system-out>checkout started for order 42
+</system-out><system-err>payment gateway timeout after 30s
+</system-err></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_skipped_by_marker" time="0.000"><skipped type="pytest.skip" message="feature flag 'bulk-import' is disabled">/repo/samples/python_app/demo_failures/test_intentional_failures.py:51: feature flag 'bulk-import' is disabled</skipped></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_skipped_at_runtime" time="0.000"><skipped type="pytest.skip" message="requires GPU runner">/repo/samples/python_app/demo_failures/test_intentional_failures.py:57: requires GPU runner</skipped></testcase><testcase classname="samples.python_app.demo_failures.test_intentional_failures" name="test_expected_failure" time="0.001"><skipped type="pytest.xfail" message="known bug #123: float rounding" /></testcase></testsuite></testsuites>

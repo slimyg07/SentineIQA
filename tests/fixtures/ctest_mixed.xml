@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)" tests="5" failures="3" disabled="0" skipped="1" hostname="" time="10.52" errors="0">
+  <properties>
+    <property name="cmake_version" value="3.28.1"/>
+  </properties>
+  <testcase name="math_add" classname="math_add" time="0.01" status="run"/>
+  <testcase name="math_divide_by_zero" classname="math_divide_by_zero" time="0.02" status="run">
+    <failure message="" type=""/>
+    <system-out>[ RUN      ] Math.DivideByZero
+/src/tests/math_test.cpp:21: Failure
+Expected equality of these values:
+  divide(1, 0)
+    Which is: 2147483647
+  0
+[  FAILED  ] Math.DivideByZero (0 ms)</system-out>
+  </testcase>
+  <testcase name="null_deref_crash" classname="null_deref_crash" time="0.05" status="run">
+    <failure message="" type=""/>
+    <system-out>loading config...
+Segmentation fault (core dumped)</system-out>
+  </testcase>
+  <testcase name="slow_integration" classname="slow_integration" time="10.0" status="run">
+    <failure message="Timeout" type=""/>
+    <system-out>waiting for worker pool...</system-out>
+  </testcase>
+  <testcase name="needs_gpu" classname="needs_gpu" time="0" status="notrun">
+    <skipped message="Disabled"/>
+  </testcase>
+</testsuite>

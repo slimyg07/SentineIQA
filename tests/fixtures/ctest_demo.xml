@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-authored approximation of the JUnit file that CTest writes for samples/cpp_app with -DSENTINELQA_DEMO_FAILURES=ON.
+     The system-out text is the real output of the demo programs; the failure messages are what we assume CTest writes.
+     Regenerate with a real run (see docs/CI.md) to confirm. -->
+<testsuite name="(empty)" tests="3" failures="3" disabled="0" skipped="0" hostname="" time="2.1" errors="0">
+  <testcase name="demo.assertion_mismatch" classname="demo.assertion_mismatch" time="0.01" status="run">
+    <failure message="" type=""/>
+    <system-out>demo_failures.cpp:25: Failure
+Expected equality of these values:
+  inventory::apply_discount_cents(10000, 10)
+    Which is: 9000
+  9500
+    Which is: 9500
+[  FAILED  ] assertion_mismatch</system-out>
+  </testcase>
+  <testcase name="demo.null_deref_crash" classname="demo.null_deref_crash" time="0.02" status="run">
+    <failure message="" type=""/>
+    <system-out>loading config...
+Fatal error: SIGSEGV (segmentation fault / access violation)</system-out>
+  </testcase>
+  <testcase name="demo.hangs_forever" classname="demo.hangs_forever" time="2.0" status="run">
+    <failure message="Timeout" type=""/>
+    <system-out>waiting for worker pool (timeout configured in CTest)...</system-out>
+  </testcase>
+</testsuite>
