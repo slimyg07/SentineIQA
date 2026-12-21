@@ -114,10 +114,13 @@ jobs:
 
       - name: Demo failures - verify SentinelQA's analysis
         if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.run_demo_failures) }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENTINELQA_MODEL: gemini-3.6-flash
         run: |
           python scripts/ci/check_demo_expectations.py --ctest-xml "$REPORTS_DIR/ctest-demo-$RUN_TAG.xml" \
             2>&1 | tee "$LOGS_DIR/demo-check.log"
-          python -m sentinelqa analyze "$REPORTS_DIR/ctest-demo-$RUN_TAG.xml" --language cpp --llm none \
+          python -m sentinelqa analyze "$REPORTS_DIR/ctest-demo-$RUN_TAG.xml" --language cpp --llm auto \
             2>&1 | tee "$LOGS_DIR/sentinelqa-analysis.log"
 
       - name: Summarise reports
@@ -195,10 +198,13 @@ jobs:
 
       - name: Demo failures - verify SentinelQA's analysis
         if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.run_demo_failures) }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENTINELQA_MODEL: gemini-3.6-flash
         run: |
           python scripts/ci/check_demo_expectations.py --pytest-xml "$REPORTS_DIR/pytest-demo-$RUN_TAG.xml" \
             2>&1 | tee "$LOGS_DIR/demo-check.log"
-          python -m sentinelqa analyze "$REPORTS_DIR/pytest-demo-$RUN_TAG.xml" --language python --llm none \
+          python -m sentinelqa analyze "$REPORTS_DIR/pytest-demo-$RUN_TAG.xml" --language python --llm auto \
             2>&1 | tee "$LOGS_DIR/sentinelqa-analysis.log"
 
       - name: Summarise reports
@@ -237,9 +243,9 @@ jobs:
 
       - name: Run the full suite inside the container
         run: |
-         mkdir -p docker-out
-              docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/docker-out:/reports" -e RUN_TAG=docker-linux --entrypoint bash \
-              sentinelqa:ci scripts/ci/run_suite.sh 2>&1 | tee docker-out/container-run.log
+          mkdir -p docker-out
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/docker-out:/reports" -e RUN_TAG=docker-linux --entrypoint bash \
+            sentinelqa:ci scripts/ci/run_suite.sh 2>&1 | tee docker-out/container-run.log
 
       - name: Scrub secrets from reports and logs
         if: ${{ !cancelled() }}
