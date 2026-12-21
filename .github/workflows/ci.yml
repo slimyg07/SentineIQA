@@ -237,10 +237,9 @@ jobs:
 
       - name: Run the full suite inside the container
         run: |
-          mkdir -p docker-out
-          chmod 777 docker-out # the container runs as a non-root user with a different uid
-          docker run --rm -v "$PWD/docker-out:/reports" -e RUN_TAG=docker-linux --entrypoint bash \
-            sentinelqa:ci scripts/ci/run_suite.sh 2>&1 | tee docker-out/container-run.log
+         mkdir -p docker-out
+              docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/docker-out:/reports" -e RUN_TAG=docker-linux --entrypoint bash \
+              sentinelqa:ci scripts/ci/run_suite.sh 2>&1 | tee docker-out/container-run.log
 
       - name: Scrub secrets from reports and logs
         if: ${{ !cancelled() }}
