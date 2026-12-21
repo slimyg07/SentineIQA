@@ -1,0 +1,5 @@
+# Keep scripts runnable on Linux regardless of the committer's Windows autocrlf setting.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf

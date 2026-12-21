@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/*.pyc
+.venv
+venv
+build
+reports
+logs
+docker-out
+.pytest_cache
+.sentinelqa
+*.egg-info
