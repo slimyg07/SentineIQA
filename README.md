@@ -170,6 +170,4 @@ To enable LLM analysis inside GitHub Actions:
 
 ---
 
-## License
 
-Add your preferred license (e.g., MIT) in a `LICENSE` file.
