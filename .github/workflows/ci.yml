@@ -277,7 +277,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download Python CI report
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: python-ubuntu-latest-py3.13
           path: ci-reports
